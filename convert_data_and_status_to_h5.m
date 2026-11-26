@@ -17,14 +17,14 @@
 
 
 % Load settings
-settings
+apply_settings
 
 % Do we convert the quality status to NetCDF4/HDF5 or only the albedo
 % components?
 do_convert_quality = 1;
 
 % Input and output directories
-indir  = [intermediate_base_dir '/filled_' verdir];
+indir  = [intermediate_base_dir '/filled'];
 outdir_brdf    = [output_base_dir '/brdf'];
 outdir_quality = [output_base_dir '/quality'];
 if ~exist(outdir_quality,'dir')
@@ -250,8 +250,7 @@ for iband = 1:length(bands)
       attr_quality.global.comment=wrap_text(['The original daily MODIS gap-filled snow-cleared MCD43GF dataset is described by Schaaf et al. (2002).'],100);
       
       % Create the quality-status data file
-      ncid_quality=create_nc_struct(filename_quality, dims,
-				    attr_quality, 1);
+      ncid_quality=create_nc_struct(filename_quality, dims, attr_quality, 1);
     end
 
     % Create an array of NetCDF IDs

@@ -1,4 +1,4 @@
-% Settings for creating a MODIS land-surface albedo climatology
+% Apply settings for creating a MODIS land-surface albedo climatology
 %
 % Copyright (C) 2023- ECMWF
 %

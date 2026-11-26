@@ -15,7 +15,7 @@
 
 
 % Load settings
-settings
+apply_settings
 
 % Select the resolution to process by uncommenting one of the
 % following files (the BRDF climatology must have already been created
@@ -205,20 +205,18 @@ for iband=1:length(bands)
 	% Compute white-sky albedo following Schaaf et al. 2002
 	albvoldiffcoeff =  0.189184;
 	albgeodiffcoeff = -1.377622;
-	wsa = indata.isotropic + albvoldiffcoeff.*indata.volumetric +
-	albgeodiffcoeff.*indata.geometric;
+	wsa = indata.isotropic + albvoldiffcoeff.*indata.volumetric ...
+	      +	albgeodiffcoeff.*indata.geometric;
 	
 	% Optionally compute black-sky albedo at selected solar zenith
 	% angles
 	if do_bsa
 	  szas=[0 75].*pi./180;
 	  for isza=1:length(szas);
-	    volcoeff = -0.007574 -0.070987.*szas(isza).^2 +
-	    0.307588.*szas(isza).^3;
-	    geocoeff = -1.284909 -0.166314.*szas(isza).^2 +
-	    0.041840.*szas(isza).^3;
-	    bsa{isza} = indata.isotropic + volcoeff.*indata.volumetric
-	    + geocoeff.*indata.geometric;
+	    volcoeff = -0.007574 -0.070987.*szas(isza).^2 + 0.307588.*szas(isza).^3;
+	    geocoeff = -1.284909 -0.166314.*szas(isza).^2 + 0.041840.*szas(isza).^3;
+	    bsa{isza} = indata.isotropic + volcoeff.*indata.volumetric ...
+			+ geocoeff.*indata.geometric;
 	  end
 	end
 

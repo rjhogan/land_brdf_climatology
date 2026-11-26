@@ -14,7 +14,7 @@
 
 
 % Load the settings
-settings
+apply_settings
 
 % Load land-water mask
 if ~exist('lsm','var')
@@ -24,7 +24,7 @@ end
 % Input and output directory
 indir  = [intermediate_base_dir '/merged'];
 outdir = [intermediate_base_dir '/filled'];
-if ~exist(outdir,'filled')
+if ~exist(outdir,'dir')
   mkdir(intermediate_base_dir,'filled');
 end
 
@@ -111,13 +111,13 @@ for iband=1:length(bands)
 	  missing(index)= 0;
 	  
           % Missing points with good points in N, S directions
-	  nlon=size(data,1);
+	  nlonpixel=size(data,1);
 	  index = find(missing(:,2:end-1) & ~missing(:,1:end-2) & ~missing(:,3:end));
 	  if ~isempty(index);
 	    interpolated_data = 0.5.*(data(:,1:end-2) + data(:,3:end));
-	    data(index+nlon) = interpolated_data(index);
-	    status(index+nlon) = -2;
-	    missing(index+nlon) = 0;
+	    data(index+nlonpixel) = interpolated_data(index);
+	    status(index+nlonpixel) = -2;
+	    missing(index+nlonpixel) = 0;
 	  end
 
 	  % Neighbour fill but only of "land" and "shoreline" classes in separate dataset

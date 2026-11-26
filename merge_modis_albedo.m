@@ -16,7 +16,7 @@
 
 
 % Load the settings
-settings
+apply_settings
 
 % Input and output directories
 indir =[intermediate_base_dir '/averaged'];

@@ -1,6 +1,6 @@
 # Create land-surface albedo/BRDF climatology
 
-This document last updated 16 November 2026
+This document last updated 26 November 2026
 
 Robin Hogan <robin.hogan@ecmwf.int>
 
@@ -27,7 +27,7 @@ of `iso`, `geo`, `vol`, `BAND` is from `1` to `7` and `JULIAN` is the Julian
 day.
 
 The package consists of a number of Matlab scripts. First edit the
-`settings.m` script to select the years you wish to run, the bands you
+`apply_settings.m` script to select the years you wish to run, the bands you
 wish to process, and the locations of the input, intermediate and
 output directories.  The "intermediate" directory stores data in
 various stages of processing in HDF4 format. The final output format
@@ -37,6 +37,6 @@ The `do_all.m` script runs each of the necessary scripts in order. You
 can alternatively run these scripts manually from the Matlab command
 line Since the processing takes a long time you may wish to run in
 parallel with separate Matlab instances running a different band, but
-you would need edit `settings.m` each time. Since the underlying
+you would need edit `apply_settings.m` each time. Since the underlying
 dataset is so large, this will likely take several days.
 

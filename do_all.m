@@ -14,7 +14,7 @@
 
 
 % Load settings
-settings
+apply_settings
 
 % Average daily MODIS albedo files into monthly files for each quality
 % group

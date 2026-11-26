@@ -15,7 +15,7 @@
 
 
 % Load the settings
-settings
+apply_settings
 
 % Where will the intermediate data from this step be stored
 outdir = [intermediate_base_dir '/averaged'];
